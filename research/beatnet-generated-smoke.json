@@ -1,0 +1,61 @@
+{
+  "scope": "generated smoke tests only; no target-device or listening claims",
+  "results": [
+    {
+      "reference_bpm": 90,
+      "generated_music": false,
+      "baseline": {
+        "bpm": 89,
+        "confidence": 1.02451
+      },
+      "beatnet_bpm": 44.77611940298508,
+      "beatnet_f1_70ms_after_4s": 0.7368421052631579,
+      "feature_seconds": 0.09093012700031977,
+      "network_seconds": 0.0710426469995582,
+      "particle_filter_seconds": 2.8763752230006503,
+      "audio_seconds": 20
+    },
+    {
+      "reference_bpm": 120,
+      "generated_music": false,
+      "baseline": {
+        "bpm": 60,
+        "confidence": 2.44747
+      },
+      "beatnet_bpm": 120.0,
+      "beatnet_f1_70ms_after_4s": 1.0,
+      "feature_seconds": 0.07986121800058754,
+      "network_seconds": 0.0647705080009473,
+      "particle_filter_seconds": 3.495728068999597,
+      "audio_seconds": 20
+    },
+    {
+      "reference_bpm": 100,
+      "generated_music": true,
+      "baseline": {
+        "bpm": 99,
+        "confidence": 1.53849
+      },
+      "beatnet_bpm": 100.00000000000006,
+      "beatnet_f1_70ms_after_4s": 1.0,
+      "feature_seconds": 0.09211744999993243,
+      "network_seconds": 0.0617017090007721,
+      "particle_filter_seconds": 7.172485944000073,
+      "audio_seconds": 20
+    },
+    {
+      "reference_bpm": 150,
+      "generated_music": true,
+      "baseline": {
+        "bpm": 76,
+        "confidence": 2.01798
+      },
+      "beatnet_bpm": 74.99999999999993,
+      "beatnet_f1_70ms_after_4s": 0.5454545454545454,
+      "feature_seconds": 0.09186623999994481,
+      "network_seconds": 0.0617798400016909,
+      "particle_filter_seconds": 3.998585731998901,
+      "audio_seconds": 20
+    }
+  ]
+}

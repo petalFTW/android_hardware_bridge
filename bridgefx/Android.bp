@@ -1,0 +1,29 @@
+// BridgeFX — delay-line crossfade AIDL effect (Spotify-AutoMix style, system-wide).
+// Loaded by AHAL_EffectFactoryQti via createEffect(); registered in
+// audio_effects_config with its own UUID + typeSameAsUuid. Insert::FIRST so it
+// runs ahead of Dolby DAP (Insert::LAST) — the Atmos stage spatializes the
+// already-crossfaded mix.
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libbridgefx",
+    defaults: ["aidlaudioeffectserviceqti_defaults"],
+    owner: "rab1d",
+    relative_install_path: "soundfx",
+    vendor: true,
+
+    cflags: [
+        "-Wthread-safety",
+        "-Wno-unused-parameter",
+    ],
+
+    srcs: [
+        "BridgeFX.cpp",
+        "BridgeFXContext.cpp",
+    ],
+
+    static_libs: [
+        "libaudioeffecthal_base_impl_static",
+        "libbridge-dsp",
+    ],
+}

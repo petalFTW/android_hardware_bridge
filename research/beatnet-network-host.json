@@ -1,0 +1,16 @@
+{
+  "weights_sha256": "619091bc317ca3e83b45591d46f6de3d5a41588bcb39fe9fe7be30cffa6aca84",
+  "weights_bytes": 1612179,
+  "parameters": 402325,
+  "host_single_thread_activation_us": {
+    "median": 662.9715,
+    "p95": 752.764,
+    "p99": 807.085,
+    "max": 866.8
+  },
+  "feature_step_ms": 20,
+  "includes_feature_extractor": false,
+  "includes_particle_filter": false,
+  "android_benchmark": false,
+  "quality_benchmark": false
+}

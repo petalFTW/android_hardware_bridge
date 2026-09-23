@@ -1,0 +1,66 @@
+// libbridge-dsp — pure C++ transition engine + analysis + time-stretch.
+// Usable from the AIDL effect and from host unit tests.
+// SPDX-License-Identifier: Apache-2.0
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_library_static {
+    name: "libbridge-dsp",
+    srcs: [
+        "BridgeEngine.cpp",
+        "Analyzer.cpp",
+        "AnalysisWorker.cpp",
+        "BridgeRuntime.cpp",
+        "Planner.cpp",
+        "TempoStretch.cpp",
+        "TailWorker.cpp",
+        "PreparationWorker.cpp",
+        "beatnet/BeatNet.cpp",
+        "beatnet/BeatDecoder.cpp",
+        "beatnet/Resampler.cpp",
+        "beatnet/beatnet_blob.cpp",
+        // vendored from external/sonic (Apache-2.0); not vendor_available there
+        "third_party/sonic/sonic.c",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Wno-sequence-point",
+        "-Wno-extra",
+    ],
+    local_include_dirs: ["third_party/sonic"],
+    export_include_dirs: ["."],
+    vendor_available: true,
+    host_supported: true,
+}
+
+cc_test_host {
+    name: "libbridge-dsp_test",
+    srcs: [
+        "tests/BridgeEngineTest.cpp",
+        "tests/BridgeRuntimeTest.cpp",
+        "tests/AnalyzerTest.cpp",
+        "tests/AnalysisTimingTest.cpp",
+        "tests/PreparationWorkerTest.cpp",
+        "tests/RealtimeTest.cpp",
+        "tests/TempoStretchTest.cpp",
+        "tests/TailWorkerTest.cpp",
+        "tests/PlannerTest.cpp",
+        "tests/BeatDecoderTest.cpp",
+    ],
+    static_libs: ["libbridge-dsp"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+    ],
+}
+
+cc_binary {
+    name: "bridge-beatnet-test",
+    vendor: true,
+    srcs: ["tools/beatnet-host-test.cpp"],
+    static_libs: ["libbridge-dsp"],
+    cflags: ["-Wall", "-Wextra"],
+}

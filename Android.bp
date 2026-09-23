@@ -1,0 +1,10 @@
+// Bridge — namespace so bridgefx can resolve the QTI effect-framework modules
+// (aidlaudioeffectserviceqti_defaults, libaudioeffecthal_base_impl_static),
+// same mechanism hardware/dolby uses for libdapdirect.
+// SPDX-License-Identifier: Apache-2.0
+
+soong_namespace {
+    imports: [
+        "hardware/qcom-caf/sm8750",
+    ],
+}

@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+android_test_helper_app {
+    name: "BridgeTransitionTest",
+    srcs: ["src/**/*.java"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+}

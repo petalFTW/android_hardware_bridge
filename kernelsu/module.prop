@@ -1,0 +1,6 @@
+id=bridgeoverlay
+name=Bridge (controller + effect)
+version=1.0
+versionCode=1
+author=rab1d
+description=BridgeController APK + libbridgefx effect overlay

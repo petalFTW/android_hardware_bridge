@@ -1,0 +1,12 @@
+// BridgeController — MediaSession watcher that arms BridgeFX crossfades.
+// SPDX-License-Identifier: Apache-2.0
+
+android_app {
+    name: "BridgeController",
+    owner: "rab1d",
+    srcs: ["src/**/*.kt"],
+    manifest: "AndroidManifest.xml",
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+}
